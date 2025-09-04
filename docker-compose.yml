@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  db:
+    image: mongo:6
+    container_name: db-container
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: secret
+      MONGO_INITDB_DATABASE: mydb
+    ports:
+      - "27017:27017"
+    networks:
+      - app-network
+
+  backend:
+      build: ./backend
+      container_name: backend-container
+      ports:
+        - "5000:5000"
+      depends_on:
+        - db
+      networks:
+        - app-network
+  frontend:
+    build: ./frontend
+    container_name: frontend-container
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+
+
+
+networks:
+  app-network:
+    driver: bridge
