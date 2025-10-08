@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    kompose.cmd: /snap/kompose/19/kompose-linux-amd64 convert
+    kompose.version: 1.21.0 (992df58d8)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: clientes-ms
+  name: clientes-ms
+spec:
+  ports:
+  - name: "3003"
+    port: 3003
+    targetPort: 3003
+  selector:
+    io.kompose.service: clientes-ms
+status:
+  loadBalancer: {}

@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: productos-ms
+  labels:
+    app: productos-ms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: productos-ms
+  template:
+    metadata:
+      labels:
+        app: productos-ms
+    spec:
+      containers:
+        - name: productos-ms
+          image: luishuachaca/productos-ms
+          ports:
+            - containerPort: 3002
+          env:
+            - name: NATS_SERVERS
+              value: "nats://nats-server:4222"
+            - name: MONGO_URI
+              value: "mongodb://miguel:123456@mongo:27017/my_database?authSource=admin"
+            - name: PORT
+              value: "3002"
+      restartPolicy: Always

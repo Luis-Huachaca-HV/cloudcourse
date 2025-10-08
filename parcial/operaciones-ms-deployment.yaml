@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: operaciones-ms
+  labels:
+    app: operaciones-ms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: operaciones-ms
+  template:
+    metadata:
+      labels:
+        app: operaciones-ms
+    spec:
+      containers:
+        - name: operaciones-ms
+          image: luishuachaca/operaciones-ms
+          ports:
+            - containerPort: 3001
+          env:
+            - name: PORT
+              value: "3001"
+            - name: NATS_SERVERS
+              value: "nats://nats-server:4222"
+            - name: DB_HOST
+              value: "postgresql"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USERNAME
+              value: "test"
+            - name: DB_PASSWORD
+              value: "test"
+            - name: DB_NAME
+              value: "tenant_cliente1"
+      restartPolicy: Always

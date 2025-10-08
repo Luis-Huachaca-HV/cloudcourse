@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-pos
+  labels:
+    app: front-pos
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front-pos
+  template:
+    metadata:
+      labels:
+        app: front-pos
+    spec:
+      containers:
+        - name: front-pos
+          image: luishuachaca/front-pos:latest  # 👈 cambia si aún no lo has subido a Docker Hub
+          ports:
+            - containerPort: 4200
+          env:
+            - name: CHOKIDAR_USEPOLLING
+              value: "true"
+          command: ["ng"]
+          args: ["serve", "--host", "0.0.0.0", "--port", "4200"]

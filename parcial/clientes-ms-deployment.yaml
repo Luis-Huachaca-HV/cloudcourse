@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: /snap/kompose/19/kompose-linux-amd64 convert
+    kompose.version: 1.21.0 (992df58d8)
+  creationTimestamp: null
+  labels:
+    io.kompose.service: clientes-ms
+  name: clientes-ms
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      io.kompose.service: clientes-ms
+  strategy: {}
+  template:
+    metadata:
+      annotations:
+        kompose.cmd: /snap/kompose/19/kompose-linux-amd64 convert
+        kompose.version: 1.21.0 (992df58d8)
+      creationTimestamp: null
+      labels:
+        io.kompose.service: clientes-ms
+    spec:
+      containers:
+      - env:
+        - name: DB_HOST
+          value: postgresql
+        - name: DB_PASSWORD
+        - name: DB_USER
+        image: luishuachaca/clientes-ms:latest
+        imagePullPolicy: ""
+        name: clientes-ms
+        ports:
+        - containerPort: 3003
+        resources: {}
+      restartPolicy: Always
+      serviceAccountName: ""
+      volumes: null
+status: {}
